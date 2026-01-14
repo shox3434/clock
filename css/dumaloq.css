@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;  
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #1e1e1e; /* Ko'zga yoqimli to'q fon */
+}
+
+.clock {
+    width: 500px; /* Ekranga yaxshiroq sig'ishi uchun */
+    height: 500px;
+    position: relative;
+    background: #2d3436;
+    border: 15px solid #000000;
+    border-radius: 50%;
+    /* Chiroyli soya va chuqurlik effekti */
+    box-shadow: 0 0 50px rgba(0,0,0,0.8), 
+                inset 0 0 30px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Raqamlarni markazga nisbatan "miqlash" */
+.number {
+    --rotate-angle: calc(30deg * var(--n));
+    transform: rotate(var(--rotate-angle));
+    position: absolute;
+    width: 100%;  /* Butun soat kengligini oladi */
+    height: 100%; /* Butun soat balandligini oladi */
+    top: 0;
+    left: 0;
+    text-align: center;
+    padding: 25px; /* Raqamlarni soat chetidan ichkariga suradi */
+    font-size: 38px;
+    color: #dfe6e9;
+    /* transition qo'shish raqamlar almashganda chiroyli ko'rinadi */
+    transition: 0.5s;
+}
+
+.number b {
+    /* Raqamlarni o'z o'qi atrofida teskari aylantirib to'g'rilash */
+    transform: rotate(calc(-1 * var(--rotate-angle)));
+    display: inline-block;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.center-dot {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #ff7675; /* Millarga mos rang */
+    border-radius: 50%;
+    z-index: 100;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Millarni umumiy sozlamalari */
+.hour-hand, .minute-hand, .second-hand {
+    --rotate: 0;
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom;
+    /* translateX(-50%) markazga aniq tushirishni kafolatlaydi */
+    transform: translateX(-50%) rotate(calc(var(--rotate) * 1deg));
+    border-radius: 20px 20px 0 0;
+}
+
+.hour-hand {
+    width: 12px;
+    height: 120px;
+    background-color: #ffffff;
+    z-index: 7;
+}
+
+.minute-hand {
+    width: 8px;
+    height: 170px;
+    background-color: #fab1a0;
+    z-index: 8;
+}
+
+.second-hand {
+    width: 4px;
+    height: 200px;
+    background-color: #d63031; /* Yorqin qizil sekund mili */
+    z-index: 9;
+}
+
+/* Sekund milining orqa tomonidagi kichik dumaloq (estetika) */
+.second-hand::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 45px;
+    background-color: #d63031;
+    border-radius: 0 0 5px 5px;
+}
